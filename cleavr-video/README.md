@@ -7,7 +7,7 @@ Même famille visuelle que les vidéos #1 (Kairo) et #2 (Pixel Pop!) ; consommat
 
 | Fichier | Spec |
 |---|---|
-| `cleavr-8m-1x1.mp4` (racine du repo) | **1080×1080 · 60/1 fps · 480 frames · 8.000 s · AAC stéréo 48 kHz · 2.35 MB** |
+| `cleavr-8m-1x1.mp4` (racine du repo) | **1080×1080 · 60/1 fps · 480 frames · 8.000 s · AAC stéréo 48 kHz · 2.29 MB** |
 | `cleavr-8m-1x1-720p.mp4` (racine du repo) | 720×720 dérivée (léger, pour partage/aperçu) |
 | `cleavr-video/` | source projet HyperFrames (4 sous-compositions + helpers) |
 
@@ -15,10 +15,10 @@ Vérification : `ffprobe` (60/1, 480 frames, AAC 48 kHz stéréo, 8.000 s) + sna
 
 ## Le spot
 
-1. **Impact** — badge « NOUVELLE ÉTAPE · SEED EUROPE », compteur mécanique odometer « 8,0 M€ » (0 Hz lock-punch @1.20 s sur l'impact SFX), accroche « L'Europe paiera dans les temps. »
-2. **Agent IA en action** — carte produit : rows factures #2026-841 / 849 / 852 basculent *Retard → Encaissé / Programmé* en 3 moments synchronisés aux chimes (3.36 / 4.11 / 4.81 s), trésorerie cumulée +70 540 € en odometer, barre de progression 60.7 % → 86.9 % → 100 %.
+1. **Impact** — badge « NOUVELLE ÉTAPE · SEED EUROPE », compteur tabular-nums « 8,0 M€ » interpolé `0,0 → 8,0` (lock-punch @1.20 s sur l'impact SFX ; l'odometer mécanique roulement-DOM a été abandonné : chiffres rognés + trait parasite à 0.8 s), accroche « L'Europe paiera dans les temps. »
+2. **Agent IA en action** — carte produit : rows factures #2026-841 / 849 / 852 basculent *Retard → Encaissé / Programmé* en 3 moments synchronisés aux chimes (3.36 / 4.11 / 4.81 s), trésorerie cumulée +70 540 € interpolée en `tabular-nums` (objet GSAP + `onUpdate`, formateur fr espace insécable — **0 chiffre coupé**), barre de progression 60.7 % → 86.9 % → 100 %. Carte verrouillée sur le résultat jusqu’à 5.42 s (sortie courte 5.42 → 5.60 s).
 3. **Preuve chiffrée (bento)** — **80 %** temps de relance économisé · **−40 % DSO** en moyenne constatée · **24 h** pour passer en live (relié à l'ERP). Pied : « Round mené par Varsity · 6 octobre 2026 ».
-4. **Lockup** — hero reconstruction en radial-mask `#00071a` (opacity .30), horizon lumineux, wordmark « cleavr. » + CTA `cleavr.fr` ; méta « LEVÉE DE 8 M€ · SEED · 6 OCTOBRE 2026 ».
+4. **Lockup** — hero reconstruction en radial-mask `#00071a` (opacity .30), horizon lumineux, **lockup géométrique SVG inline** : pictogramme en arc « C » (7 formes arrondies blanches, viewBox 110×110) à gauche de « Cleavr » (Plus Jakarta Sans 700, tracking −0.03em, blanc pur, **sans point final**) + CTA `cleavr.fr` ; méta « LEVÉE DE 8 M€ · SEED · 6 OCTOBRE 2026 ». Le même lockup (pictogramme 40 px / texte 38 px) signe la carte produit en scène 2.
 
 ## Reconstruction assumée — jamais un asset officiel
 
@@ -53,6 +53,7 @@ Audio 100 % synthétisé (`tools/synthesize-audio.py`, stdlib), peak −1.5 dBFS
 - `hyperframes check` → **ok:true · 0 erreur** (lint/runtime/layout 0, contrast **0** après remontée fg `#4d5b75 → #6b7a95`, craft **9 warnings**).
 - **craft `line_unread` ×9** (scènes 3 et 4) — irréductibles dans le mandat 8.0 s / chorégraphie imposée (plancher de hold 2 s > durée des scènes finales) ; **acknowledged**, documentés ici plutôt que masqués.
 - `audio_check_unavailable` (info) — vérif audio faite à la main via ffprobe + écoute montage.
+- Les halos de bascule ont été portés sur `.pill-ok` (box-shadow animée au moment du flip + scale punch 1.06 → 1.0) ; `.s2-flash` supprimée (aucun cercle vert flottant sur les badges orange).
 - **Piège tooling majeur trouvé & corrigé** : les `.clip` **internes** des sous-compositions HyperFrames sont en **temps scène (0-based)**, pas film-absolu. `s2/s3/s4` utilisaient des fenêtres film-absolutes → scènes 3–4 noires (et s2 ne passait que par chance, local 2.9 ∈ [2.4, 5.6]). Corrigé en `data-start="0"`. `hyperframes check` = ok:true pendant que le film rendait noir — **QA visuelle (snapshots + frames du MP4) prime, toujours.**
 - Render : fallback screenshot (« BeginFrame did not run ») — non fatal, frames vérifiées.
 

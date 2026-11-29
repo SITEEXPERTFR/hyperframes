@@ -41,10 +41,6 @@
 .bdot{width:14px;height:14px;border-radius:50%;background:#2e67fc;box-shadow:0 0 16px 2px rgba(46,103,252,.9)}
 
 /* ---------- odometer (chiffre mécanique, 100 % seek-safe) ---------- */
-.odo{position:relative;overflow:hidden;display:inline-block;height:.94em;line-height:.94em;
-  vertical-align:baseline}
-.odo-strip{display:block;will-change:transform}
-.odo-strip span{display:block;height:.94em;line-height:.94em;text-align:center}
 
 /* ---------- pastille d'intégration (lettermark) ---------- */
 .ichip{flex-shrink:0;display:flex;align-items:center;justify-content:center;height:50px;min-width:50px;padding:0 14px;

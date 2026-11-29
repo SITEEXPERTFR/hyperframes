@@ -18,8 +18,8 @@
   #s1-count{position:absolute;left:0;right:0;top:300px;text-align:center;line-height:.94;
     font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.045em;
     font-size:196px;color:#ffffff;font-variant-numeric:tabular-nums}
-  #s1-count .unit{font-size:88px;color:#5b9af5;margin-left:8px;letter-spacing:-.02em;font-weight:800}
-  #s1-count .odo{width:.62em}
+  #s1-count .unit{font-size:88px;color:#5b9af5;margin-left:14px;letter-spacing:-.02em;font-weight:800}
+  #s1-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;white-space:nowrap}
 
   #s1-line{position:absolute;left:50%;top:655px;width:920px;margin-left:-460px;text-align:center;
     font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:42px;line-height:1.22;
@@ -38,7 +38,7 @@
 
         <div id="s1-badge" class="badge"><span class="bdot"></span>Nouvelle étape · Seed Europe</div>
 
-        <div id="s1-count" data-layout-ignore="true"><span class="odo" id="s1-odo"><span class="odo-strip" id="s1-odo-strip" data-layout-ignore="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span style="margin-left:6px">,0</span><span class="unit">M€</span></div>
+        <div id="s1-count" data-layout-ignore="true"><span id="s1-num">0,0</span><span class="unit">M€</span></div>
 
         <div id="s1-line">L&rsquo;Europe paiera dans les temps.</div>
 
@@ -51,7 +51,8 @@
 <script>
 (function(){
   var tl = gsap.timeline({ paused:true });
-  var EM = 184.24; /* 196px * 0.94 */
+  var numEl = document.getElementById('s1-num');
+  var roll = { val: 0 };
 
   /* faisceau lumineux balayant en diagonale */
   tl.fromTo('#s1-beam',{x:-620,opacity:0},{x:1660,opacity:1,duration:1.18,ease:'power2.inOut'},0.12);
@@ -64,8 +65,8 @@
   /* badge */
   tl.fromTo('#s1-badge',{y:-18,scale:.94},{y:0,scale:1,duration:.5,ease:'power4.out'},0);
 
-  /* compteur mécanique sur 10 glyphes : 0 -> 8 */
-  tl.to('#s1-odo-strip',{y:-8*EM,duration:1.0,ease:'power4.out'},0.2);
+  /* compteur tabular-nums : 0,0 -> 8,0 (seek-safe, 0 chiffre coupé) */
+  tl.to(roll,{val:8,duration:1.0,ease:'power4.out',onUpdate:function(){ numEl.textContent = roll.val.toFixed(1).replace('.',','); }},0.2);
   /* micro-punch au verrouillage 1.2s */
   tl.fromTo('#s1-count',{scale:1},{scale:1.05,duration:.07,ease:'power2.out'},1.2);
   tl.to('#s1-count',{scale:1,duration:.24,ease:'power3.out'},1.27);
