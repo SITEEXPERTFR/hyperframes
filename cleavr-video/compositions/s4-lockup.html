@@ -1,0 +1,57 @@
+<template>
+<link rel="stylesheet" href="../assets/cleavr.css" />
+<style>
+  #root{position:absolute;inset:0;background:#00071a;overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  /* ============== SCÈNE 4 — LOCKUP FINAL ============== */
+  #s4-stage{position:absolute;inset:0;
+    background:radial-gradient(130% 100% at 50% 108%,rgba(46,103,252,.55) 0%,rgba(46,103,252,.16) 30%,transparent 62%),
+               radial-gradient(70% 46% at 50% 116%,rgba(140,188,255,.5) 0%,transparent 55%)}
+  #s4-horizon{position:absolute;left:50%;bottom:250px;width:1120px;height:2px;margin-left:-560px;
+    background:linear-gradient(90deg,transparent,rgba(140,188,255,.95) 22%,#ffffff 50%,rgba(140,188,255,.95) 78%,transparent);
+    box-shadow:0 0 44px 6px rgba(46,103,252,.55)}
+  #s4-card{position:absolute;left:50%;top:50%;width:720px;padding:64px 60px 56px;border-radius:28px;
+    transform:translate(-50%,-52%);text-align:center;
+    background:rgba(12,19,38,.72);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 60px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+  #s4-logo{display:flex;align-items:center;justify-content:center;gap:22px;
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:74px;letter-spacing:-.03em;color:#ffffff;line-height:1}
+  #s4-tag{margin-top:22px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:30px;
+    letter-spacing:-.015em;color:#cdd6e4}
+  #s4-cta{display:inline-flex;align-items:center;gap:14px;margin-top:34px;height:64px;padding:0 34px;border-radius:999px;
+    background:#2e67fc;box-shadow:0 14px 44px rgba(46,103,252,.45),inset 0 1px 0 rgba(255,255,255,.35);
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:32px;letter-spacing:-.01em;color:#ffffff}
+  #s4-cta svg{display:block}
+  #s4-meta{position:absolute;left:0;right:0;bottom:76px;text-align:center;color:#66748c}
+</style>
+
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1080">
+  <div id="s4-clip" class="clip" data-start="0" data-duration="1.2" data-track-index="1" data-layout-allow-overflow>
+    <div class="stage" id="s4-stage">
+      <div class="grid" data-layout-ignore="true"></div>
+      <div class="noise" data-layout-ignore="true"></div>
+      <div id="s4-horizon" data-layout-ignore="true"></div>
+      <div id="s4-card">
+        <div id="s4-logo" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block"><rect x="6" y="47" width="32" height="16" rx="8" fill="#ffffff"/><rect x="20" y="18" width="26" height="15" rx="7.5" transform="rotate(42 20 18)" fill="#ffffff"/><rect x="20" y="77" width="26" height="15" rx="7.5" transform="rotate(-42 20 77)" fill="#ffffff"/><rect x="52" y="8" width="15" height="24" rx="7.5" fill="#ffffff"/><rect x="52" y="78" width="15" height="24" rx="7.5" fill="#ffffff"/><circle cx="84" cy="30" r="8" fill="#ffffff"/><circle cx="84" cy="80" r="8" fill="#ffffff"/></svg><span>Cleavr</span></div>
+        <div id="s4-tag">Cash collection automatisée par IA</div>
+        <div id="s4-cta">cleavr.fr
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15M13.5 5.5L20 12l-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div id="s4-meta" class="mono">Levée de 8 M€ · Seed · 6 octobre 2026</div>
+      <div class="vignette" data-layout-ignore="true"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tl = gsap.timeline({ paused:true });
+
+  tl.fromTo('#s4-horizon',{opacity:0,scaleX:.35},{opacity:1,scaleX:1,duration:.6,ease:'expo.out'},0.02);
+  tl.fromTo('#s4-card',{opacity:0,scale:.94},{opacity:1,scale:1,duration:.55,ease:'expo.out'},0.06);
+  tl.fromTo('#s4-meta',{opacity:0},{opacity:1,duration:.4,ease:'power2.out'},0.3);
+
+  window.__timelines['s4'] = tl;
+})();
+</script>
+</template>
