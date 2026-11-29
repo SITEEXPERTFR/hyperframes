@@ -23,7 +23,7 @@
   .sub { color:#9AA7BF; font-size:14px; }
   .player { position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(96,165,250,.42);
             box-shadow:0 0 70px rgba(37,99,235,.18), 0 20px 60px rgba(0,0,0,.6); background:#000; }
-  video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; }
+  video { display:block; width:100%; height:auto; max-height:86vh; margin:0 auto; background:#000; }
   .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:16px 0 8px; }
   button, .chip { font-family:'Inter',sans-serif; font-size:13px; font-weight:600; cursor:pointer;
                   color:var(--cream); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16);
@@ -52,25 +52,28 @@
 <div class="wrap">
   <header id="kairo">
     <h1><span>KAIRO.</span> — HyperFrames</h1>
-    <div class="sub">Kairo 20 s + Pixel Pop! 6 s + Léo et Léa 20 s · 60 fps · 1920×1080 · HyperFrames officiel</div>
+    <div class="sub">Kairo 20 s + Pixel Pop! 6 s + Léo et Léa 20 s + Cleavr 8 s (1:1) · 60 fps · HyperFrames officiel</div>
   </header>
-  <div class="kairo-note"><strong>KAIRO est maintenant la vidéo chargée par défaut dans le preview.</strong> Si ton navigateur affiche encore l’ancien spot, recharge la page. Accès direct : <a href="/download">page de téléchargement (avec lien GitHub de secours)</a> · <a href="/download/kairo.mp4">MP4 1080p60</a> · <a href="/download/kairo-720p.mp4">MP4 720p léger</a> · <a href="/kairo">lecteur Kairo seul</a>.</div>
+  <div class="kairo-note"><strong>CLEAVR « Levée de 8 M€ » est maintenant la vidéo chargée par défaut dans le preview.</strong> Si ton navigateur affiche encore une ancienne version, recharge la page. Accès direct : <a href="/download">page de téléchargement (avec lien GitHub de secours)</a> · <a href="/download/cleavr.mp4">MP4 1:1 1080</a> · <a href="/download/cleavr-720p.mp4">MP4 720p léger</a> · <a href="/cleavr">lecteur Cleavr seul</a>.</div>
 
   <div class="player">
-    <video id="v" src="/kairo-hyperframes.mp4?v=kairo-1" poster="/tasty-crousty/stills/kairo/poster.png?v=kairo-1"
+    <video id="v" src="/cleavr-8m-1x1.mp4?v=cl-1" poster="/tasty-crousty/stills/cleavr/poster.jpg?v=cl-1"
            controls autoplay muted loop playsinline preload="auto"></video>
   </div>
 
   <div class="bar">
+    <span class="sub" style="margin-right:4px">Cleavr :</span>
+    <button data-src="/cleavr-8m-1x1.mp4?v=cl-1" class="active">Cleavr 8 s · 1:1 · 2,3 Mo</button>
+    <button data-src="/cleavr-8m-1x1-720p.mp4?v=cl-1">Cleavr 720p · 0,7 Mo</button>
     <span class="sub" style="margin-right:4px">Kairo :</span>
-    <button data-src="/kairo-hyperframes.mp4?v=kairo-1" class="active">KAIRO 1080p60 · 7,3 Mo</button>
+    <button data-src="/kairo-hyperframes.mp4?v=kairo-1">KAIRO 1080p60 · 7,3 Mo</button>
     <button data-src="/kairo-hyperframes-720p.mp4?v=kairo-1">Kairo 720p · 1,4 Mo</button>
     <button data-src="/pixel-pop-hyperframes.mp4?v=pp-1">Pixel Pop! 6 s · 3,2 Mo</button>
     <button data-src="/pixel-pop-hyperframes-720p.mp4?v=pp-1">Pixel Pop! 720p · 0,8 Mo</button>
     <button data-src="/leo-lea-hyperframes.mp4?v=ll-1">Léo et Léa 20 s · 4,5 Mo</button>
     <button data-src="/leo-lea-hyperframes-720p.mp4?v=ll-1">Léo et Léa 720p · 1,6 Mo</button>
     <button id="son" class="son">🔊 Activer le son</button>
-    <a id="dl" class="chip" href="/download/kairo.mp4" download>⬇ Télécharger Kairo</a>
+    <a id="dl" class="chip" href="/download/cleavr.mp4" download>⬇ Télécharger Cleavr</a>
     <a class="chip" href="/download/kairo-720p.mp4" download>⬇ Kairo 720p</a>
     <a class="chip" href="/download">Page de téléchargement</a>
     <span class="sub" style="margin:0 4px 0 14px">Anciens projets :</span>
@@ -84,6 +87,9 @@
   </div>
   <p class="hint">Le navigateur coupe le son au démarrage : clique sur « Activer le son ». Si la lecture ne part pas, clique sur ▶ dans le lecteur.</p>
   <div class="err" id="err">Le lecteur n'a pas pu charger la vidéo. <a id="errlink" href="/tasty-crousty-mini.mp4">Ouvre la version mini directement</a> ou télécharge le fichier ci-dessus.</div>
+
+  <h2>STORYBOARD CLEAVR « LEVÉE DE 8 M€ » — 8 INSTANTS</h2>
+  <img src="/tasty-crousty/stills/cleavr/contact-sheet.jpg?v=cl-1" alt="Storyboard Cleavr" style="width:100%;max-height:640px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#00071a">
 
   <h2>STORYBOARD LÉO ET LÉA — 20 INSTANTS</h2>
   <img src="/tasty-crousty/stills/leo-lea/contact-sheet.jpg?v=ll-1" alt="Storyboard Léo et Léa" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12)">
@@ -102,6 +108,10 @@
 
   <h2>TOUS LES FICHIERS</h2>
   <div class="links">
+    <a class="chip" href="/cleavr">▶ Lecteur Cleavr seul</a>
+    <a class="chip" href="/download/cleavr.mp4" download>Cleavr 1:1 1080 (2,3 Mo)</a>
+    <a class="chip" href="/download/cleavr-720p.mp4" download>Cleavr 720p (0,7 Mo)</a>
+    <a class="chip" href="/cleavr-video/README.md" target="_blank">Projet Cleavr (README)</a>
     <a class="chip" href="/pixel-pop">▶ Lecteur Pixel Pop! seul</a>
     <a class="chip" href="/download/pixel-pop.mp4" download>Pixel Pop! 1080p60 (3,2 Mo)</a>
     <a class="chip" href="/download/pixel-pop-720p.mp4" download>Pixel Pop! 720p (0,8 Mo)</a>
@@ -172,6 +182,7 @@
     v.poster = b.dataset.src.indexOf('kairo') >= 0 ? '/tasty-crousty/stills/kairo/poster.png?v=kairo-1'
              : b.dataset.src.indexOf('pixel-pop') >= 0 ? '/tasty-crousty/stills/pixel-pop/poster.png?v=pp-1'
              : b.dataset.src.indexOf('leo-lea') >= 0 ? '/tasty-crousty/stills/leo-lea/poster.png?v=ll-1'
+             : b.dataset.src.indexOf('cleavr') >= 0 ? '/tasty-crousty/stills/cleavr/poster.jpg?v=cl-1'
              : '/tasty-crousty/stills/hyperframes-v2/poster.png';
     const src = b.dataset.src;
     dl.href = src.indexOf('kairo-hyperframes-720p') >= 0 ? '/download/kairo-720p.mp4'
@@ -180,10 +191,13 @@
             : src.indexOf('pixel-pop-hyperframes') >= 0 ? '/download/pixel-pop.mp4'
             : src.indexOf('leo-lea-hyperframes-720p') >= 0 ? '/download/leo-lea-720p.mp4'
             : src.indexOf('leo-lea-hyperframes') >= 0 ? '/download/leo-lea.mp4'
+            : src.indexOf('cleavr-8m-1x1-720p') >= 0 ? '/download/cleavr-720p.mp4'
+            : src.indexOf('cleavr-8m-1x1') >= 0 ? '/download/cleavr.mp4'
             : src.split('?')[0];
     dl.textContent = b.dataset.src.indexOf('kairo') >= 0 ? '⬇ Télécharger Kairo'
                    : b.dataset.src.indexOf('pixel-pop') >= 0 ? '⬇ Télécharger Pixel Pop!'
                    : b.dataset.src.indexOf('leo-lea') >= 0 ? '⬇ Télécharger Léo et Léa'
+                   : b.dataset.src.indexOf('cleavr') >= 0 ? '⬇ Télécharger Cleavr'
                    : '⬇ Télécharger';
     document.getElementById('errlink').href = '/tasty-crousty-mini.mp4';
     err.style.display = 'none';

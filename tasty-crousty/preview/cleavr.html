@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>Cleavr — « Levée de 8 M€ » · spot HyperFrames 1:1 · 8 s</title>
+<style>
+  @font-face { font-family: 'Space Grotesk'; src: url('/tasty-crousty/preview/fonts/SpaceGrotesk_700Bold.ttf') format('truetype'); font-weight: 700; }
+  @font-face { font-family: 'Inter'; src: url('/tasty-crousty/preview/fonts/Inter_400Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Inter'; src: url('/tasty-crousty/preview/fonts/Inter_600SemiBold.ttf') format('truetype'); font-weight: 600; }
+  *{box-sizing:border-box} body{margin:0;background:#00071A;color:#fff;font-family:Inter,system-ui,sans-serif;
+    background-image:radial-gradient(800px 500px at 50% -10%,rgba(46,103,252,.28),transparent 70%)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.4vw,46px);margin:0;letter-spacing:-.03em} h1 span{color:#5B9AF5}
+  .sub{color:#66748C;font-size:14px}
+  .player{max-width:560px;margin:0 auto}
+  video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#00071A;border-radius:16px;
+    border:1px solid rgba(91,154,245,.42);box-shadow:0 0 60px rgba(46,103,252,.30),0 20px 60px rgba(0,0,0,.6)}
+  .bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:16px 0 12px}
+  button,.chip{font-family:Inter,system-ui,sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:#fff;
+    background:rgba(255,255,255,.05);border:1px solid rgba(91,154,245,.38);border-radius:999px;padding:9px 15px;transition:.18s;text-decoration:none}
+  button:hover,.chip:hover{border-color:#5B9AF5;color:#8FBCFF}
+  button.active{background:linear-gradient(180deg,#4B8DF8,#2563EB);border-color:#5B9AF5;color:#fff;box-shadow:0 0 22px rgba(46,103,252,.5)}
+  button.son{background:#2E67FC;border-color:#2E67FC;color:#fff}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:34px 0 14px;letter-spacing:.03em;color:#DCE7F7}
+  img.sheet{width:100%;display:block;border-radius:12px;border:1px solid rgba(91,154,245,.35);background:#00071A}
+  .links{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .note{color:#8A97B2;font-size:13px;line-height:1.6;max-width:760px;margin:0 auto;text-align:center}
+  .note strong{color:#fff} .note a{color:#8FBCFF}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>Cleavr.</span> — HyperFrames</h1>
+    <div class="sub">8,000 s · 60 fps · 1080×1080 · 480 frames · H.264 + AAC · 1:1</div>
+  </header>
+  <div class="player">
+    <video id="v" src="/cleavr-8m-1x1.mp4?v=cl-1" poster="/tasty-crousty/stills/cleavr/poster.jpg?v=cl-1"
+           controls autoplay muted loop playsinline preload="auto"></video>
+  </div>
+  <div class="bar">
+    <span class="sub">Qualité :</span>
+    <button data-src="/cleavr-8m-1x1.mp4?v=cl-1" class="active">1080×1080 · 60 fps · 2,3 Mo</button>
+    <button data-src="/cleavr-8m-1x1-720p.mp4?v=cl-1">720p · 0,7 Mo</button>
+    <button id="son" class="son">🔊 Activer le son</button>
+    <a id="dl" class="chip" href="/download/cleavr.mp4" download>⬇ Télécharger 1:1 1080</a>
+    <a class="chip" href="/download/cleavr-720p.mp4" download>⬇ 720p léger</a>
+    <a class="chip" href="/download">Page de téléchargement</a>
+  </div>
+  <p class="note">Spot milestone « Levée de fonds — 1:1 LinkedIn &amp; X » pour la fintech <strong>Cleavr</strong> (« Votre collaborateur IA de cash collection »), vidéo #3 / 3 du portfolio JOHN — Motion Design. Multi-scènes HyperFrames (4 sous-compositions, timelines GSAP en pause), sound design fintech dry synthétisé. <strong>Reconstruction CSS/typo assumée</strong> : les visuels officiels Cleavr.fr sont inaccessibles depuis cet environnement — wordmark, halos, carte produit et chips Pennylane/Qonto/stripe sont des <strong>reconstructions illustratives</strong>, pas des assets officiels ni une liste d'intégrations vérifiée. Chiffres on-screen = brief interne (80 % · −40 % DSO · 24 h) ; round mené par Varsity · 6 octobre 2026. <strong>Aucun client n'est cité à l'écran.</strong> Voir <a href="/cleavr-video/README.md" target="_blank">le README et la note de transparence</a>.</p>
+  <h2>STORYBOARD — 8 INSTANTS</h2>
+  <img class="sheet" src="/tasty-crousty/stills/cleavr/contact-sheet.jpg?v=cl-1" alt="Storyboard Cleavr">
+  <div class="links">
+    <a class="chip" href="/cleavr-video/README.md" target="_blank">README du projet</a>
+    <a class="chip" href="/cleavr-video/index.html" target="_blank">index.html (racine HyperFrames)</a>
+    <a class="chip" href="/cleavr-video/compositions/s2-ui.html" target="_blank">Une scène (s2-ui)</a>
+    <a class="chip" href="/cleavr-video/tools/synthesize-audio.py" target="_blank">Synthèse du sound design</a>
+    <a class="chip" href="/">Retour au lecteur complet</a>
+  </div>
+</div>
+<script>
+  const v=document.getElementById('v'), buttons=[...document.querySelectorAll('button[data-src]')], dl=document.getElementById('dl');
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    const at=v.currentTime, playing=!v.paused, muted=v.muted;
+    buttons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+    v.src=b.dataset.src; v.load();
+    v.addEventListener('loadedmetadata',()=>{ v.currentTime=Math.min(at, v.duration-0.05); v.muted=muted; if(playing) v.play().catch(()=>{}); },{once:true});
+    dl.href=b.dataset.src.indexOf('720p')>=0 ? '/download/cleavr-720p.mp4' : '/download/cleavr.mp4';
+  }));
+  const son=document.getElementById('son');
+  son.addEventListener('click',()=>{ v.muted=!v.muted; if(!v.muted) v.play().catch(()=>{});
+    son.textContent = v.muted ? '🔊 Activer le son' : '🔇 Couper le son'; });
+</script>
+</body>
+</html>

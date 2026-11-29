@@ -13,6 +13,7 @@ const KAIRO_INDEX = path.join(__dirname, 'preview', 'kairo.html');
 const DOWNLOAD_INDEX = path.join(__dirname, 'preview', 'download.html');
 const PIXEL_POP_INDEX = path.join(__dirname, 'preview', 'pixel-pop.html');
 const LEO_LEA_INDEX = path.join(__dirname, 'preview', 'leo-lea.html');
+const CLEAVR_INDEX = path.join(__dirname, 'preview', 'cleavr.html');
 const DOWNLOADS = Object.freeze({
   '/download/kairo.mp4': path.join(ROOT, 'kairo-hyperframes.mp4'),
   '/download/kairo': path.join(ROOT, 'kairo-hyperframes.mp4'),
@@ -26,6 +27,10 @@ const DOWNLOADS = Object.freeze({
   '/download/leo-lea': path.join(ROOT, 'leo-lea-hyperframes.mp4'),
   '/download/leo-lea-720p.mp4': path.join(ROOT, 'leo-lea-hyperframes-720p.mp4'),
   '/download/leo-lea-720p': path.join(ROOT, 'leo-lea-hyperframes-720p.mp4'),
+  '/download/cleavr.mp4': path.join(ROOT, 'cleavr-8m-1x1.mp4'),
+  '/download/cleavr': path.join(ROOT, 'cleavr-8m-1x1.mp4'),
+  '/download/cleavr-720p.mp4': path.join(ROOT, 'cleavr-8m-1x1-720p.mp4'),
+  '/download/cleavr-720p': path.join(ROOT, 'cleavr-8m-1x1-720p.mp4'),
 });
 
 const MIME = {
@@ -57,10 +62,11 @@ const server = http.createServer((req, res) => {
             : downloadFile ? downloadFile
             : pathname === '/pixel-pop' || pathname === '/pixel-pop.html' ? PIXEL_POP_INDEX
             : pathname === '/leo-lea' || pathname === '/leo-lea.html' ? LEO_LEA_INDEX
+            : pathname === '/cleavr' || pathname === '/cleavr.html' ? CLEAVR_INDEX
             : pathname === '/kairo' || pathname === '/kairo.html' ? KAIRO_INDEX
             : (pathname === '/' || pathname === '/index.html') ? INDEX
             : path.resolve(ROOT, '.' + pathname);
-  if (!file.startsWith(ROOT + path.sep) && file !== INDEX && file !== KAIRO_INDEX && file !== DOWNLOAD_INDEX && file !== PIXEL_POP_INDEX && file !== LEO_LEA_INDEX) { res.writeHead(403).end('Forbidden'); return; }
+  if (!file.startsWith(ROOT + path.sep) && file !== INDEX && file !== KAIRO_INDEX && file !== DOWNLOAD_INDEX && file !== PIXEL_POP_INDEX && file !== LEO_LEA_INDEX && file !== CLEAVR_INDEX) { res.writeHead(403).end('Forbidden'); return; }
 
   let stat;
   try { stat = fs.statSync(file); } catch (_) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('404 — fichier introuvable'); return; }

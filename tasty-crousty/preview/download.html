@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<title>Téléchargements — Kairo, Pixel Pop!, Léo et Léa</title>
+<title>Téléchargements — Kairo, Pixel Pop!, Léo et Léa, Cleavr</title>
 <style>
   *{box-sizing:border-box} body{margin:0;background:#06070A;color:#fff;font-family:Inter,system-ui,sans-serif;
     background-image:radial-gradient(900px 600px at 50% 0%,rgba(37,99,235,.20),transparent 70%)}
@@ -29,7 +29,7 @@
 <body>
 <div class="wrap">
   <h1><span>KAIRO.</span></h1>
-  <div class="sub">HyperFrames · 3 films · 60 fps · 1920×1080</div>
+  <div class="sub">HyperFrames · 4 films · 60 fps · 1920×1080 (Cleavr 1:1)</div>
 
   <a class="btn gh" href="https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/kairo-hyperframes.mp4" target="_blank" rel="noopener noreferrer">⬇ Télécharger via GitHub <small>Recommandé si le preview bloque le téléchargement · 7,3 Mo</small></a>
   <a class="btn" href="/download/kairo.mp4" target="_blank" rel="noopener" download>⬇ Télécharger depuis le preview <small>1080p60 · H.264 yuv420p · AAC 48 kHz · +faststart</small></a>
@@ -43,12 +43,16 @@
   <a class="btn alt" href="/download/leo-lea.mp4" target="_blank" rel="noopener" download>⬇ Léo et Léa depuis le preview <small>4,5 Mo · H.264 yuv420p · AAC 48 kHz</small></a>
   <a class="btn alt" href="/download/leo-lea-720p.mp4" target="_blank" rel="noopener" download>⬇ Léo et Léa 720p <small>1,6 Mo · 1280×720 · 60 fps</small></a>
 
+  <a class="btn gh" href="https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/cleavr-8m-1x1.mp4" target="_blank" rel="noopener noreferrer">⬇ Cleavr « Levée de 8 M€ » via GitHub <small>2,3 Mo · 1080×1080 · 60 fps · 8,000 s · 480 frames</small></a>
+  <a class="btn alt" href="/download/cleavr.mp4" target="_blank" rel="noopener" download>⬇ Cleavr depuis le preview <small>2,3 Mo · 1:1 · H.264 + AAC 48 kHz stéréo</small></a>
+  <a class="btn alt" href="/download/cleavr-720p.mp4" target="_blank" rel="noopener" download>⬇ Cleavr 720p <small>0,7 Mo · 720×720 · 60 fps</small></a>
+
   <div class="box">
     <strong>Si aucun téléchargement ne démarre</strong>
     <div>Lien direct du preview :</div>
-    <code id="preview-url">/download/kairo.mp4</code>
+    <code id="preview-url">/download/cleavr.mp4</code>
     <div>Lien GitHub :</div>
-    <code id="github-url">https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/kairo-hyperframes.mp4</code>
+    <code id="github-url">https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/cleavr-8m-1x1.mp4</code>
     <div class="row">
       <button id="copy-preview">Copier le lien preview</button>
       <button id="copy-github">Copier le lien GitHub</button>
@@ -61,14 +65,15 @@
     <a href="/kairo">Lecteur Kairo seul</a>
     <a href="/pixel-pop">Lecteur Pixel Pop! seul</a>
     <a href="/leo-lea">Lecteur Léo et Léa seul</a>
+    <a href="/cleavr">Lecteur Cleavr seul</a>
     <a href="/kairo-hyperframes/README.md">README</a>
     <a href="/kairo-hyperframes/ANIMATIONS.md">Timeline</a>
   </div>
   <p class="note">Les liens preview servent le fichier avec <code>Content-Disposition: attachment</code>. Les liens GitHub ouvrent le fichier depuis la branche du PR, hors de l’iframe : clique droit → « Enregistrer le lien sous… » si le navigateur l’affiche au lieu de le télécharger.</p>
 </div>
 <script>
-  const previewUrl = location.origin + '/download/kairo.mp4';
-  const githubUrl = 'https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/kairo-hyperframes.mp4';
+  const previewUrl = location.origin + '/download/cleavr.mp4';
+  const githubUrl = 'https://github.com/SITEEXPERTFR/hyperframes/raw/refs/heads/arena/9dec692a-hyperframes/cleavr-8m-1x1.mp4';
   document.getElementById('preview-url').textContent = previewUrl;
   document.getElementById('github-url').textContent = githubUrl;
 
