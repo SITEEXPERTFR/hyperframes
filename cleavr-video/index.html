@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1080" />
+<title>Cleavr — Levée 8 M€ (Seed) · 1:1 · HyperFrames 8.0 s</title>
+<link rel="stylesheet" href="assets/cleavr.css" />
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<!-- ============================================================
+     ROOT : ne porte que les hôtes de scènes + l'audio.
+     4 scènes = 4 sous-compositions dans compositions/.
+     ============================================================ -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="60" data-width="1080" data-height="1080">
+
+  <div id="s1" data-composition-id="s1" data-composition-src="compositions/s1-impact.html"
+       data-start="0" data-duration="2.4" data-track-index="1" data-track-kind="graphics"
+       data-width="1080" data-height="1080" data-layout-allow-overlap></div>
+
+  <div id="s2" data-composition-id="s2" data-composition-src="compositions/s2-ui.html"
+       data-start="2.4" data-duration="3.2" data-track-index="1" data-track-kind="graphics"
+       data-width="1080" data-height="1080" data-layout-allow-overlap></div>
+
+  <div id="s3" data-composition-id="s3" data-composition-src="compositions/s3-metrics.html"
+       data-start="5.6" data-duration="1.2" data-track-index="1" data-track-kind="graphics"
+       data-width="1080" data-height="1080" data-layout-allow-overlap></div>
+
+  <div id="s4" data-composition-id="s4" data-composition-src="compositions/s4-lockup.html"
+       data-start="6.8" data-duration="1.2" data-track-index="1" data-track-kind="graphics"
+       data-width="1080" data-height="1080" data-layout-allow-overlap></div>
+
+  <audio id="snd" src="assets/audio/cleavr-8m.wav" data-start="0" data-duration="8" data-track-index="9"
+         data-volume="1" data-fade-in="0.02" data-fade-out="0.2"></audio>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  /* la racine ne fait que monter les scènes : chaque scène porte sa propre timeline */
+  window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<template>
+<link rel="stylesheet" href="../assets/cleavr.css" />
+<style>
+  #root{position:absolute;inset:0;background:#00071a;overflow:hidden;font-family:'Plus Jakarta Sans','Inter',sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  /* ============== SCÈNE 3 — PREUVE CHIFFRÉE (bento) ============== */
+  #s3-stage{position:absolute;inset:0}
+  #s3-kick{position:absolute;left:0;right:0;top:168px;text-align:center;color:#5b9af5}
+  #s3-row{position:absolute;left:72px;top:306px;width:936px;display:flex;gap:36px}
+  .s3-card{position:relative;flex:1;height:392px;border-radius:24px;padding:30px 28px;
+    background:rgba(12,19,38,.86);border:1px solid rgba(46,103,252,.28);
+    box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+  .s3-bar{position:absolute;left:0;top:0;height:8px;border-radius:24px 24px 0 0;width:100%}
+  .s3-num{margin-top:26px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.045em;
+    font-size:96px;line-height:1;font-variant-numeric:tabular-nums}
+  .s3-card.a1 .s3-bar{background:#2e67fc}.s3-card.a1 .s3-num{color:#8fbcff;text-shadow:0 0 30px rgba(46,103,252,.4)}
+  .s3-card.a2 .s3-bar{background:#34d399}.s3-card.a2 .s3-num{color:#34d399;text-shadow:0 0 30px rgba(52,211,153,.4)}
+  .s3-card.a3 .s3-bar{background:#ffffff}.s3-card.a3 .s3-num{color:#ffffff}
+  .s3-lab{margin-top:22px;font-family:'Inter',sans-serif;font-weight:600;font-size:30px;line-height:1.3;color:#aeb9cf}
+  #s3-trust{position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#94a3b8;
+    font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.01em}
+  #s3-trust b{color:#e7ecf6;font-weight:700}
+</style>
+
+<div id="root" data-composition-id="s3" data-width="1080" data-height="1080">
+  <div id="s3-clip" class="clip" data-start="0" data-duration="1.2" data-track-index="1" data-layout-allow-overflow>
+    <div class="stage" id="s3-stage">
+      <div class="grid" data-layout-ignore="true"></div>
+      <div class="noise" data-layout-ignore="true"></div>
+      <div id="s3-wrap" style="position:absolute;inset:0">
+        <div id="s3-kick" class="mono">Les résultats — annonce oct. 2026</div>
+
+        <div id="s3-row">
+          <div class="s3-card a1" id="s3-c1">
+            <div class="s3-bar"></div>
+            <div class="s3-num" style="white-space:nowrap">80 <span style="font-size:56px">%</span></div>
+            <div class="s3-lab">de temps de relance économisé</div>
+          </div>
+          <div class="s3-card a2" id="s3-c2">
+            <div class="s3-bar"></div>
+            <div class="s3-num" style="white-space:nowrap">−40 <span style="font-size:56px">%</span></div>
+            <div class="s3-lab">de DSO, en moyenne constatée</div>
+          </div>
+          <div class="s3-card a3" id="s3-c3">
+            <div class="s3-bar"></div>
+            <div class="s3-num" style="white-space:nowrap">24 <span style="font-size:56px">h</span></div>
+            <div class="s3-lab">pour passer en live, relié à l&rsquo;ERP</div>
+          </div>
+        </div>
+
+        <div id="s3-trust">Round mené par <b>Varsity</b> · 6 octobre 2026</div>
+      </div>
+      <div class="vignette" data-layout-ignore="true"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tl = gsap.timeline({ paused:true });
+
+  tl.fromTo('#s3-kick',{opacity:0,y:-14},{opacity:1,y:0,duration:.38,ease:'expo.out'},0.02);
+  tl.fromTo(['#s3-c1','#s3-c2','#s3-c3'],{opacity:0,y:56},
+            {opacity:1,y:0,duration:.5,stagger:.12,ease:'power4.out'},0.08);
+  tl.fromTo(['#s3-c1 .s3-num','#s3-c2 .s3-num','#s3-c3 .s3-num'],{scale:.86,transformOrigin:'0% 100%'},
+            {scale:1,duration:.5,stagger:.12,ease:'back.out(1.5)'},0.16);
+  tl.fromTo('#s3-trust',{opacity:0},{opacity:1,duration:.35,ease:'power2.out'},0.3);
+
+  tl.to('#s3-wrap',{opacity:0,y:-16,duration:.22,ease:'power3.in'},0.96);
+
+  window.__timelines['s3'] = tl;
+})();
+</script>
+</template>
